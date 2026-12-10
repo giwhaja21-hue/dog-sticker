@@ -1,6 +1,6 @@
-import { STRINGS, MEMES, STAMP_LABELS, FILENAMES } from './i18n.js';
-import { cutout, distanceField, preload, sessionReady } from './segment.js';
-import { STAMPS, stampCanvas } from './stamps.js';
+import { STRINGS, MEMES, STAMP_LABELS, FILENAMES } from './i18n.js?v=2';
+import { cutout, distanceField, preload, sessionReady } from './segment.js?v=2';
+import { STAMPS, stampCanvas } from './stamps.js?v=2';
 
 const $ = (sel) => document.querySelector(sel);
 const els = {

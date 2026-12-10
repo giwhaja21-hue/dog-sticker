@@ -1,14 +1,14 @@
-const CACHE = 'dog-sticker-shell-v7';
+const CACHE = 'dog-sticker-shell-v8';
 const SHELL = [
   './',
   './index.html',
-  './style.css',
+  './style.css?v=2',
   './fonts/PretendardVariable.woff2',
   './manifest.webmanifest',
-  './js/app.js',
-  './js/i18n.js',
-  './js/segment.js',
-  './js/stamps.js',
+  './js/app.js?v=2',
+  './js/i18n.js?v=2',
+  './js/segment.js?v=2',
+  './js/stamps.js?v=2',
   './icons/icon-192.png',
   './icons/icon-512.png',
 ];
