@@ -1,4 +1,4 @@
-const CACHE = 'dog-sticker-shell-v6';
+const CACHE = 'dog-sticker-shell-v7';
 const SHELL = [
   './',
   './index.html',
@@ -17,7 +17,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(SHELL))
+      .then((cache) => cache.addAll(SHELL.map((url) => new Request(url, { cache: 'reload' }))))
       .catch(() => {})
       .then(() => self.skipWaiting()),
   );
@@ -51,7 +51,7 @@ self.addEventListener('fetch', (event) => {
 
   if (isShell(url, req)) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
