@@ -374,7 +374,7 @@ async function useFile(file) {
   } catch (err) {
     console.error(err);
     toast(t('imageError'), 3600);
-    els.empty.classList.remove('hide');
+    if (!state.cutout) els.empty.classList.remove('hide');
     hideLoading();
     els.fileInput.value = '';
     return;
@@ -400,7 +400,7 @@ async function useFile(file) {
     console.error(err);
     const modelStage = !sessionReady();
     toast(modelStage ? t('modelError') : t('cutError'), 4000);
-    els.empty.classList.remove('hide');
+    if (!state.cutout) els.empty.classList.remove('hide');
   } finally {
     hideLoading();
     els.fileInput.value = '';
