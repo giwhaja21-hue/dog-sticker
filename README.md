@@ -39,7 +39,28 @@ sw.js                 오프라인 캐시
 
 ## 배포
 
-GitHub Pages: 저장소 Settings → Pages → Source `Deploy from a branch` → `main` / `/ (root)`.
+깃허브에 **빈 public 저장소**를 하나 만들고(`giwhaja21-hue/dog-sticker`), 아래 한 줄이면 끝납니다.
+
+```bash
+tools/deploy.sh                       # 기본값 giwhaja21-hue/dog-sticker
+tools/deploy.sh 내아이디/내저장소      # 다른 곳에 올릴 때
+```
+
+스크립트가 푸시하고 Pages를 켜 줍니다. 토큰에 Pages 권한이 없으면 마지막 한 단계만 직접:
+Settings → Pages → Source `Deploy from a branch` → `main` / `/ (root)` → Save.
+주소는 `https://<아이디>.github.io/<저장소>/`.
+
+> 참고: 저장소를 만드는 권한과 Pages를 켜는 권한은 Pickle의 GitHub 연동에 없어서
+> 저장소 생성만 본인(또는 GitHub 웹)에서 해 주셔야 합니다.
+
+## 비용
+
+- 호스팅: GitHub Pages 무료 (public 저장소)
+- 서버: 없음. 누끼 연산은 전부 방문자 기기에서 실행(WASM)
+- 외부 API·키: 없음
+
+트래픽이 아주 커지면 Pages 대역폭(월 100GB)이 아쉬울 수 있는데, 모델이 44MB라 1회 방문당 최대 44MB입니다.
+그때는 Cloudflare R2 같은 무료 티어로 옮기면 됩니다(코드 수정 없이 `models/` 경로만 바꾸면 됨).
 
 ## 라이선스 / 크레딧
 

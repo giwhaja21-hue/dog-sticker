@@ -174,7 +174,10 @@ export function stampCanvas(id, px = 256) {
   c.width = px;
   c.height = px;
   const ctx = c.getContext('2d');
-  const s = px / 100;
+  // shrink the 100-unit box a little so the white halo is not clipped at the edges
+  const inner = 0.9;
+  const s = (px * inner) / 100;
+  ctx.translate((px - px * inner) / 2, (px - px * inner) / 2);
   ctx.scale(s, s);
   ctx.lineJoin = 'round';
 

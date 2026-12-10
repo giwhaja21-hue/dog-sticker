@@ -9,6 +9,9 @@
 <title>멍멍 스티커</title>
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Dog Sticker" />
+<meta name="format-detection" content="telephone=no" />
 <link rel="icon" href="./icons/icon-192.png" />
 <link rel="stylesheet" href="./style.css" />
 </head>
@@ -57,9 +60,9 @@
         </div>
 
         <div class="bg-dots" id="bgDots" role="group" aria-label="Preview background">
-          <button type="button" data-bg="checker" class="active" title="Transparent"></button>
-          <button type="button" data-bg="chat" title="Chat"></button>
-          <button type="button" data-bg="dark" title="Dark"></button>
+          <button type="button" data-bg="checker" class="active" title="Transparent" aria-label="Transparent"></button>
+          <button type="button" data-bg="chat" title="Chat" aria-label="Chat background"></button>
+          <button type="button" data-bg="dark" title="Dark" aria-label="Dark background"></button>
         </div>
       </div>
     </section>
