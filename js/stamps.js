@@ -23,8 +23,8 @@ const PAINTERS = {
     roundRect(ctx, 54, 36, 44, 33, 15); ctx.fill();
     // bridge + arms
     roundRect(ctx, 44, 44, 12, 8, 4); ctx.fill();
-    roundRect(ctx, -4, 40, 10, 7, 3.5); ctx.fill();
-    roundRect(ctx, 94, 40, 10, 7, 3.5); ctx.fill();
+    roundRect(ctx, 0, 41, 8, 7, 3.5); ctx.fill();
+    roundRect(ctx, 92, 41, 8, 7, 3.5); ctx.fill();
     // gloss
     ctx.strokeStyle = 'rgba(255,255,255,0.5)';
     ctx.lineWidth = 3.4;
