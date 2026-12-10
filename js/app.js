@@ -68,11 +68,13 @@ function t(key) {
 function applyLang(lang, { rebuild = true } = {}) {
   state.lang = lang;
   document.documentElement.lang = lang;
-  document.title = t('docTitle');
+  const title = STRINGS[lang]?.docTitle || STRINGS.ko.docTitle;
+  if (title) document.title = title;
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const value = t(el.dataset.i18n);
-    if (value) el.textContent = value;
+    // keep the markup's own text if a string is missing (e.g. a cached older bundle)
+    if (value && value !== el.dataset.i18n) el.textContent = value;
   });
   els.customText.placeholder = t('customPlaceholder');
   els.saveBtn.textContent = t('save');
@@ -729,6 +731,13 @@ document.addEventListener('paste', (ev) => {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+    // a freshly installed worker reloads the page once, so a new version shows straight away
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloading) return;
+      reloading = true;
+      window.location.reload();
     });
   }
 })();

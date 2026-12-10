@@ -1,4 +1,4 @@
-const CACHE = 'dog-sticker-shell-v4';
+const CACHE = 'dog-sticker-shell-v5';
 const SHELL = [
   './',
   './index.html',
@@ -31,6 +31,14 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// The page and its code are always asked for from the network first, so a new
+// version shows up on the next load; the cache is the offline fallback. Images
+// stay cache-first.
+function isShell(url, request) {
+  if (request.mode === 'navigate') return true;
+  return /\.(html|css|js|webmanifest)$/.test(url.pathname);
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -39,6 +47,21 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   // the model and the wasm engine are cached by the app itself
   if (/\/(models|vendor)\//.test(url.pathname)) return;
+
+  if (isShell(url, req)) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html'))),
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(req).then((cached) => {
