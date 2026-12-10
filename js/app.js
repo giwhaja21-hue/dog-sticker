@@ -5,6 +5,10 @@ import { STAMPS, stampCanvas } from './stamps.js';
 const $ = (sel) => document.querySelector(sel);
 const els = {
   stage: $('#stage'),
+  preview: $('#preview'),
+  plate: $('#plate'),
+  ring: $('#ring'),
+  stageNote: $('#stageNote'),
   canvas: $('#canvas'),
   empty: $('#empty'),
   loading: $('#loading'),
@@ -29,6 +33,11 @@ const els = {
   shareBtn: $('#shareBtn'),
   newBtn: $('#newBtn'),
   fileInput: $('#fileInput'),
+  keyringSwitch: $('#keyringSwitch'),
+  keyringHint: $('#keyringHint'),
+  ringStyleField: $('#ringStyleField'),
+  ringStyle: $('#ringStyle'),
+  keyringOrder: $('#keyringOrder'),
 };
 
 const state = {
@@ -43,6 +52,8 @@ const state = {
   textPos: 'bottom',
   textScale: 1,
   bg: 'checker',
+  keyring: false,
+  ring: 'd',
 };
 
 const FONT_STACK = "'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif";
@@ -74,6 +85,7 @@ function applyLang(lang, { rebuild = true } = {}) {
   });
 
   updateBorderLabel();
+  updateKeyring();
   if (rebuild) {
     buildMemeChips();
     buildStampGrid();
@@ -187,6 +199,57 @@ function addStamp(def) {
   showStampTools();
   render();
   if (state.stamps.length === 1) toast(t('hintDrag'));
+}
+
+/* ------------------------------------------------------------------ keyring mockup */
+
+const PLATE_PAD = { x: 12, top: 26, bottom: 14 };
+
+function layoutPlate() {
+  if (!state.cutout || !state.keyring) {
+    els.plate.style.width = '';
+    els.plate.style.height = '';
+    els.plate.style.padding = '';
+    return;
+  }
+  const cs = getComputedStyle(els.preview);
+  const availW = els.preview.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const availH = els.preview.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  if (availW <= 0 || availH <= 0) return;
+
+  const geo = geometry();
+  const innerW = availW - PLATE_PAD.x * 2;
+  const innerH = availH - PLATE_PAD.top - PLATE_PAD.bottom;
+  const ratio = geo.W / geo.H;
+  let w = innerW;
+  let h = w / ratio;
+  if (h > innerH) {
+    h = innerH;
+    w = h * ratio;
+  }
+
+  els.plate.style.width = `${Math.round(w + PLATE_PAD.x * 2)}px`;
+  els.plate.style.height = `${Math.round(h + PLATE_PAD.top + PLATE_PAD.bottom)}px`;
+  els.plate.style.padding = `${PLATE_PAD.top}px ${PLATE_PAD.x}px ${PLATE_PAD.bottom}px`;
+}
+
+function updateKeyring() {
+  const on = state.keyring && !!state.cutout;
+  els.stage.classList.toggle('is-keyring', on);
+  els.preview.classList.toggle('is-keyring', on);
+  els.ring.hidden = !on;
+  els.ring.dataset.style = state.ring;
+  els.stageNote.hidden = !on;
+  els.ringStyleField.hidden = !on;
+  els.ringStyle.querySelectorAll('button').forEach((b) => {
+    b.classList.toggle('active', b.dataset.ring === state.ring);
+  });
+  els.keyringSwitch.setAttribute('aria-checked', String(on));
+  els.keyringSwitch.setAttribute('aria-label', t('keyringPreview'));
+  els.keyringSwitch.disabled = !state.cutout;
+  els.keyringOrder.disabled = !state.cutout;
+  els.keyringHint.textContent = state.cutout ? t('keyringHint') : t('keyringNoPhoto');
+  layoutPlate();
 }
 
 function showStampTools() {
@@ -334,6 +397,7 @@ function render() {
   }
   els.canvas.classList.remove('hide');
   paint(els.canvas, { selection: true });
+  layoutPlate();
 }
 
 /* ------------------------------------------------------------------ loading a photo */
@@ -393,6 +457,7 @@ async function useFile(file) {
     els.saveBtn.disabled = false;
     els.newBtn.hidden = false;
     showStampTools();
+    updateKeyring();
     buildMemeChips();
     render();
     updateShare();
@@ -528,7 +593,10 @@ els.fileInput.addEventListener('change', () => useFile(els.fileInput.files?.[0])
 els.tabs.addEventListener('click', (ev) => {
   const btn = ev.target.closest('button[data-tab]');
   if (!btn) return;
-  els.tabs.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+  els.tabs.querySelectorAll('button').forEach((b) => {
+    b.classList.toggle('active', b === btn);
+    b.setAttribute('aria-selected', String(b === btn));
+  });
   document.querySelectorAll('.panel').forEach((p) => {
     p.hidden = p.dataset.panel !== btn.dataset.tab;
   });
@@ -589,6 +657,27 @@ els.textPos.addEventListener('click', (ev) => {
   render();
 });
 
+els.keyringSwitch.addEventListener('click', () => {
+  if (!state.cutout) return;
+  state.keyring = !state.keyring;
+  updateKeyring();
+});
+
+els.ringStyle.addEventListener('click', (ev) => {
+  const btn = ev.target.closest('button[data-ring]');
+  if (!btn) return;
+  state.ring = btn.dataset.ring;
+  updateKeyring();
+});
+
+els.keyringOrder.addEventListener('click', () => {
+  if (!state.cutout) {
+    toast(t('keyringNoPhoto'));
+    return;
+  }
+  toast(t('keyringSoon'), 3800);
+});
+
 els.textSize.addEventListener('input', () => {
   state.textScale = Number(els.textSize.value) / 100;
   els.textSizeVal.textContent = Math.round(state.textScale * 100) + '%';
@@ -597,6 +686,12 @@ els.textSize.addEventListener('input', () => {
 
 els.saveBtn.addEventListener('click', save);
 els.shareBtn.addEventListener('click', share);
+
+let plateTimer = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(plateTimer);
+  plateTimer = setTimeout(layoutPlate, 80);
+});
 
 document.querySelectorAll('.lang button').forEach((btn) => {
   btn.addEventListener('click', () => applyLang(btn.dataset.lang));

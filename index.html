@@ -4,31 +4,25 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
-<meta name="description" content="Turn a dog photo into a cut-out sticker. Background removal runs entirely on your device." />
-<title>멍멍 스티커</title>
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
+<meta name="description" content="강아지 사진 한 장으로 투명 PNG 스티커와 아크릴 키링 미리보기까지. 누끼는 기기 안에서만 처리돼요." />
+<title>멍충 — 강아지 스티커 · 아크릴 키링</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="anonymous" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./icons/icon-180.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="Dog Sticker" />
+<meta name="apple-mobile-web-app-title" content="멍충" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="icon" href="./icons/icon-192.png" />
 <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-<div class="app">
+<div class="shell">
 
   <header class="bar">
-    <div class="brand">
-      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="7.4" cy="9.2" r="2.05" />
-        <circle cx="12" cy="7.2" r="2.15" />
-        <circle cx="16.6" cy="9.2" r="2.05" />
-        <path d="M12 11.2c2.6 0 4.7 2.1 4.7 4.1 0 1.7-1.4 2.7-3 2.7-.6 0-1.2-.2-1.7-.4-.6.2-1.1.4-1.7.4-1.6 0-3-1-3-2.7 0-2 2.1-4.1 4.7-4.1Z" />
-      </svg>
-      <span class="brand-name" data-i18n="appName">멍멍 스티커</span>
-    </div>
+    <span class="wordmark" data-i18n="appName">멍충</span>
     <div class="bar-right">
       <button type="button" class="icon-btn" id="newBtn" hidden aria-label="새 사진">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
@@ -40,99 +34,180 @@
     </div>
   </header>
 
-  <main>
-    <section class="stage-wrap">
-      <div class="stage" id="stage" data-bg="checker">
-        <canvas id="canvas" class="hide" aria-label="sticker preview"></canvas>
+  <main class="grid">
 
-        <button type="button" class="empty" id="empty">
-          <span class="plus" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
-          </span>
-          <strong data-i18n="emptyTitle">강아지 사진을 골라주세요</strong>
-          <span data-i18n="emptySub">누끼·테두리·꾸미기까지 한 번에</span>
-        </button>
+    <section class="hero">
+      <p class="eyebrow" data-i18n="eyebrow">강아지 스티커 · 아크릴 키링</p>
+      <h1>
+        <span data-i18n="heroLine1">내 강아지의</span><br />
+        <span data-i18n="heroLine2">가장 특별한 순간!</span>
+      </h1>
+      <p class="lede">
+        <span data-i18n="lede1">나만 볼 수 없지, 우리 강아지 멍충 짤.</span><br />
+        <span data-i18n="lede2">영원히 간직할 스티커 제작부터 아크릴 키링 제작까지 한 번에.</span>
+      </p>
+      <p class="wink" data-i18n="wink">어서 오세요, 멍!</p>
+    </section>
 
-        <div class="loading" id="loading" hidden>
-          <div class="load-inner">
-            <div class="load-track"><i id="loadBar"></i></div>
-            <span id="loadText">준비 중</span>
+    <div class="studio">
+
+      <section class="stage-wrap">
+        <div class="stage" id="stage" data-bg="checker">
+          <div class="preview" id="preview">
+            <div class="plate" id="plate">
+              <span class="ring" id="ring" aria-hidden="true" hidden>
+                <svg class="ring-defs" width="0" height="0">
+                  <defs>
+                    <linearGradient id="metal" x1="0" y1="0" x2="0.55" y2="1">
+                      <stop offset="0" stop-color="#fbfbfc" />
+                      <stop offset=".3" stop-color="#d2d2d8" />
+                      <stop offset=".62" stop-color="#8b8b93" />
+                      <stop offset="1" stop-color="#c9c9d0" />
+                    </linearGradient>
+                    <radialGradient id="metalBall" cx="0.34" cy="0.28" r="0.78">
+                      <stop offset="0" stop-color="#ffffff" />
+                      <stop offset=".42" stop-color="#d6d6dc" />
+                      <stop offset=".78" stop-color="#9a9aa2" />
+                      <stop offset="1" stop-color="#7a7a82" />
+                    </radialGradient>
+                  </defs>
+                </svg>
+                <svg class="ring-shape ring-d" viewBox="17 23 30 38">
+                  <path d="M20 58a12 32 0 0 1 24 0" fill="none" stroke="rgba(12,12,14,.34)" stroke-width="6.6" stroke-linecap="round" />
+                  <path d="M20 58a12 32 0 0 1 24 0" fill="none" stroke="url(#metal)" stroke-width="4.4" stroke-linecap="round" />
+                  <path d="M20 58h24" fill="none" stroke="rgba(12,12,14,.34)" stroke-width="6.6" stroke-linecap="round" />
+                  <path d="M20 58h24" fill="none" stroke="url(#metal)" stroke-width="4.4" stroke-linecap="round" />
+                </svg>
+                <svg class="ring-shape ring-ball" viewBox="26 2 12 58">
+                  <g fill="url(#metalBall)" stroke="rgba(12,12,14,.45)" stroke-width="1.1">
+                    <circle cx="32" cy="7" r="4.8" />
+                    <circle cx="32" cy="18" r="4.8" />
+                    <circle cx="32" cy="29" r="4.8" />
+                    <circle cx="32" cy="40" r="4.8" />
+                    <circle cx="32" cy="51" r="4.8" />
+                  </g>
+                </svg>
+              </span>
+              <canvas id="canvas" class="hide" aria-label="sticker preview"></canvas>
+            </div>
+          </div>
+
+          <button type="button" class="empty" id="empty">
+            <span class="plus" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+            </span>
+            <strong data-i18n="emptyTitle">강아지 사진을 골라 주세요</strong>
+            <span data-i18n="emptySub">누끼 · 테두리 · 문구까지 한 번에</span>
+          </button>
+
+          <div class="loading" id="loading" hidden>
+            <div class="load-inner">
+              <div class="load-track"><i id="loadBar"></i></div>
+              <span id="loadText">준비 중</span>
+            </div>
+          </div>
+
+          <span class="stage-note" id="stageNote" data-i18n="stageNote" hidden>아크릴 키링 미리보기</span>
+
+          <div class="bg-dots" id="bgDots" role="group" aria-label="Preview background">
+            <button type="button" data-bg="checker" class="active" title="Transparent" aria-label="Transparent"></button>
+            <button type="button" data-bg="chat" title="Chat" aria-label="Chat background"></button>
+            <button type="button" data-bg="dark" title="Dark" aria-label="Dark background"></button>
           </div>
         </div>
+      </section>
 
-        <div class="bg-dots" id="bgDots" role="group" aria-label="Preview background">
-          <button type="button" data-bg="checker" class="active" title="Transparent" aria-label="Transparent"></button>
-          <button type="button" data-bg="chat" title="Chat" aria-label="Chat background"></button>
-          <button type="button" data-bg="dark" title="Dark" aria-label="Dark background"></button>
-        </div>
-      </div>
-    </section>
+      <nav class="tabs" id="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="border" class="active" data-i18n="tabBorder">테두리</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="deco" data-i18n="tabDeco">소품</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="text" data-i18n="tabText">문구</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="keyring" data-i18n="tabKeyring">키링</button>
+      </nav>
 
-    <nav class="tabs" id="tabs" role="tablist">
-      <button type="button" data-tab="border" class="active" data-i18n="tabBorder">테두리</button>
-      <button type="button" data-tab="deco" data-i18n="tabDeco">소품</button>
-      <button type="button" data-tab="text" data-i18n="tabText">문구</button>
-    </nav>
-
-    <section class="panel" data-panel="border">
-      <div class="field">
-        <div class="field-head">
-          <label for="borderRange" data-i18n="borderWeight">테두리 두께</label>
-          <span class="value" id="borderVal">28</span>
-        </div>
-        <input type="range" id="borderRange" min="0" max="60" value="28" />
-      </div>
-      <div class="field">
-        <div class="field-head"><label data-i18n="borderColor">테두리 색</label></div>
-        <div class="swatches" id="swatches">
-          <button type="button" class="swatch active" data-color="#ffffff" style="--c:#ffffff" title="White"><span></span></button>
-          <button type="button" class="swatch" data-color="#f6efe0" style="--c:#f6efe0" title="Cream"><span></span></button>
-          <button type="button" class="swatch" data-color="#ffd84d" style="--c:#ffd84d" title="Yellow"><span></span></button>
-          <button type="button" class="swatch" data-color="#ffc7d8" style="--c:#ffc7d8" title="Pink"><span></span></button>
-          <button type="button" class="swatch" data-color="#121214" style="--c:#121214" title="Black"><span></span></button>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" data-panel="deco" hidden>
-      <div class="stamp-grid" id="stampGrid"></div>
-      <div class="selected-tools" id="selectedTools" hidden>
+      <section class="panel" data-panel="border">
         <div class="field">
           <div class="field-head">
-            <label for="stampSize" data-i18n="size">크기</label>
-            <span class="value" id="stampSizeVal">100%</span>
+            <label for="borderRange" data-i18n="borderWeight">테두리 두께</label>
+            <span class="value" id="borderVal">28</span>
           </div>
-          <input type="range" id="stampSize" min="30" max="220" value="100" />
+          <input type="range" id="borderRange" min="0" max="60" value="28" />
         </div>
-        <button type="button" class="chip danger" id="deleteStamp" data-i18n="delete">삭제</button>
-      </div>
-    </section>
+        <div class="field">
+          <div class="field-head"><span data-i18n="borderColor">테두리 색</span></div>
+          <div class="swatches" id="swatches">
+            <button type="button" class="swatch active" data-color="#ffffff" style="--c:#ffffff" title="White"><span></span></button>
+            <button type="button" class="swatch" data-color="#f6efe0" style="--c:#f6efe0" title="Cream"><span></span></button>
+            <button type="button" class="swatch" data-color="#ffd84d" style="--c:#ffd84d" title="Yellow"><span></span></button>
+            <button type="button" class="swatch" data-color="#ffc7d8" style="--c:#ffc7d8" title="Pink"><span></span></button>
+            <button type="button" class="swatch" data-color="#121214" style="--c:#121214" title="Black"><span></span></button>
+          </div>
+        </div>
+      </section>
 
-    <section class="panel" data-panel="text" hidden>
-      <div class="chips" id="memeChips"></div>
-      <input type="text" id="customText" maxlength="18" class="text-input" />
-      <div class="field">
-        <div class="field-head"><span data-i18n="position">위치</span></div>
-        <div class="seg" id="textPos">
-          <button type="button" data-pos="top" data-i18n="posTop">위</button>
-          <button type="button" data-pos="bottom" class="active" data-i18n="posBottom">아래</button>
+      <section class="panel" data-panel="deco" hidden>
+        <div class="stamp-grid" id="stampGrid"></div>
+        <div class="selected-tools" id="selectedTools" hidden>
+          <div class="field">
+            <div class="field-head">
+              <label for="stampSize" data-i18n="size">크기</label>
+              <span class="value" id="stampSizeVal">100%</span>
+            </div>
+            <input type="range" id="stampSize" min="30" max="220" value="100" />
+          </div>
+          <button type="button" class="chip danger" id="deleteStamp" data-i18n="delete">삭제</button>
         </div>
-      </div>
-      <div class="field">
-        <div class="field-head">
-          <label for="textSize" data-i18n="size">크기</label>
-          <span class="value" id="textSizeVal">100%</span>
-        </div>
-        <input type="range" id="textSize" min="60" max="160" value="100" />
-      </div>
-    </section>
+      </section>
 
-    <p class="privacy" data-i18n="privacy">사진은 기기 안에서만 처리되고 서버로 전송되지 않아요.</p>
+      <section class="panel" data-panel="text" hidden>
+        <div class="chips" id="memeChips"></div>
+        <input type="text" id="customText" maxlength="18" class="text-input" />
+        <div class="field">
+          <div class="field-head"><span data-i18n="position">위치</span></div>
+          <div class="seg" id="textPos">
+            <button type="button" data-pos="top" data-i18n="posTop">위</button>
+            <button type="button" data-pos="bottom" class="active" data-i18n="posBottom">아래</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <label for="textSize" data-i18n="size">크기</label>
+            <span class="value" id="textSizeVal">100%</span>
+          </div>
+          <input type="range" id="textSize" min="60" max="160" value="100" />
+        </div>
+      </section>
+
+      <section class="panel" data-panel="keyring" hidden>
+        <div class="row">
+          <div class="row-copy">
+            <span class="row-title" data-i18n="keyringPreview">아크릴 키링으로 보기</span>
+            <span class="row-hint" id="keyringHint" data-i18n="keyringHint">고리를 골라 실제 모습으로 미리 봐요</span>
+          </div>
+          <button type="button" class="switch" id="keyringSwitch" role="switch" aria-checked="false" aria-label="아크릴 키링으로 보기">
+            <i aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="field" id="ringStyleField" hidden>
+          <div class="field-head"><span data-i18n="ringLabel">고리</span></div>
+          <div class="seg" id="ringStyle">
+            <button type="button" data-ring="d" class="active" data-i18n="ringD">D링</button>
+            <button type="button" data-ring="ball" data-i18n="ringBall">볼체인</button>
+          </div>
+        </div>
+        <button type="button" class="wide-btn" id="keyringOrder" data-i18n="keyringOrder">아크릴 키링 제작</button>
+      </section>
+
+      <p class="privacy" data-i18n="privacy">사진은 기기 안에서만 처리되고 서버로 전송되지 않아요.</p>
+
+      <footer class="actions">
+        <button type="button" class="primary" id="saveBtn" disabled data-i18n="save">투명 PNG 저장</button>
+        <button type="button" class="ghost" id="shareBtn" hidden data-i18n="share">공유</button>
+      </footer>
+    </div>
   </main>
 
-  <footer class="actions">
-    <button type="button" class="primary" id="saveBtn" disabled data-i18n="save">투명 PNG 저장</button>
-    <button type="button" class="ghost" id="shareBtn" hidden data-i18n="share">공유</button>
+  <footer class="foot">
+    <span data-i18n="footNote">© 2026 멍충</span>
   </footer>
 </div>
 

@@ -4,13 +4,23 @@
 export const STRINGS = {
   ko: {
     lang: 'ko',
-    appName: '멍멍 스티커',
-    docTitle: '멍멍 스티커 — 강아지 사진으로 스티커 만들기',
-    emptyTitle: '강아지 사진을 골라주세요',
-    emptySub: '누끼·테두리·꾸미기까지 한 번에',
+    appName: '멍충',
+    docTitle: '멍충 — 강아지 스티커 · 아크릴 키링',
+    eyebrow: '강아지 스티커 · 아크릴 키링',
+    heroLine1: '내 강아지의',
+    heroLine2: '가장 특별한 순간!',
+    lede1: '나만 볼 수 없지, 우리 강아지 멍충 짤.',
+    lede2: '영원히 간직할 스티커 제작부터 아크릴 키링 제작까지 한 번에.',
+    wink: '어서 오세요, 멍!',
+
+    emptyTitle: '강아지 사진을 골라 주세요',
+    emptySub: '누끼 · 테두리 · 문구까지 한 번에',
+
     tabBorder: '테두리',
     tabDeco: '소품',
     tabText: '문구',
+    tabKeyring: '키링',
+
     borderWeight: '테두리 두께',
     borderColor: '테두리 색',
     size: '크기',
@@ -18,6 +28,17 @@ export const STRINGS = {
     position: '문구 위치',
     posTop: '위',
     posBottom: '아래',
+
+    keyringPreview: '아크릴 키링으로 보기',
+    keyringHint: '고리를 골라 실제 모습으로 미리 봐요',
+    keyringNoPhoto: '사진을 먼저 올려 주세요',
+    ringLabel: '고리',
+    ringD: 'D링',
+    ringBall: '볼체인',
+    keyringOrder: '아크릴 키링 제작',
+    keyringSoon: '아크릴 키링 제작은 곧 오픈할게요. 지금은 투명 PNG로 저장해 두세요.',
+    stageNote: '아크릴 키링 미리보기',
+
     privacy: '사진은 기기 안에서만 처리되고 서버로 전송되지 않아요.',
     save: '투명 PNG 저장',
     share: '공유',
@@ -35,16 +56,27 @@ export const STRINGS = {
     cutError: '누끼 처리에 실패했어요. 강아지가 잘 보이는 사진으로 시도해 주세요.',
     noSticker: '사진을 먼저 올려주세요',
     hintDrag: '소품은 끌어서 옮길 수 있어요',
+    footNote: '© 2026 멍충',
   },
   en: {
     lang: 'en',
-    appName: 'Dog Sticker',
-    docTitle: 'Dog Sticker — turn a dog photo into a sticker',
+    appName: 'Meongchung',
+    docTitle: 'Meongchung — dog stickers & acrylic keyrings',
+    eyebrow: 'DOG STICKERS · ACRYLIC KEYRINGS',
+    heroLine1: "Your dog's",
+    heroLine2: 'finest moment!',
+    lede1: "You can't keep that face to yourself.",
+    lede2: 'Stickers to keep forever, acrylic keyrings too — all in one go.',
+    wink: 'Come on in, woof!',
+
     emptyTitle: 'Pick a photo of your dog',
-    emptySub: 'Cutout, outline and doodles in one go',
+    emptySub: 'Cutout, outline and caption in one go',
+
     tabBorder: 'Outline',
     tabDeco: 'Doodles',
     tabText: 'Caption',
+    tabKeyring: 'Keyring',
+
     borderWeight: 'Outline weight',
     borderColor: 'Outline color',
     size: 'Size',
@@ -52,6 +84,17 @@ export const STRINGS = {
     position: 'Caption spot',
     posTop: 'Top',
     posBottom: 'Bottom',
+
+    keyringPreview: 'Preview as acrylic keyring',
+    keyringHint: 'Pick a ring and see it for real',
+    keyringNoPhoto: 'Add a photo first',
+    ringLabel: 'Ring',
+    ringD: 'D-ring',
+    ringBall: 'Ball chain',
+    keyringOrder: 'Make this keyring',
+    keyringSoon: 'Acrylic keyring orders open soon. Save your transparent PNG for now.',
+    stageNote: 'Acrylic keyring preview',
+
     privacy: 'Photos are processed on your device and never uploaded.',
     save: 'Save transparent PNG',
     share: 'Share',
@@ -69,6 +112,7 @@ export const STRINGS = {
     cutError: 'Cutout failed. Try a photo where your dog is clearly visible.',
     noSticker: 'Add a photo first',
     hintDrag: 'Drag a doodle to move it',
+    footNote: '© 2026 Meongchung',
   },
 };
 
@@ -83,6 +127,6 @@ export const STAMP_LABELS = {
 };
 
 export const FILENAMES = {
-  ko: '강아지-스티커.png',
-  en: 'dog-sticker.png',
+  ko: '멍충-스티커.png',
+  en: 'meongchung-sticker.png',
 };

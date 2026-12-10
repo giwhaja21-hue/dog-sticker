@@ -1,4 +1,4 @@
-const CACHE = 'dog-sticker-shell-v3';
+const CACHE = 'dog-sticker-shell-v4';
 const SHELL = [
   './',
   './index.html',
