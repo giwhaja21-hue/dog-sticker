@@ -1,8 +1,9 @@
-const CACHE = 'dog-sticker-shell-v5';
+const CACHE = 'dog-sticker-shell-v6';
 const SHELL = [
   './',
   './index.html',
   './style.css',
+  './fonts/PretendardVariable.woff2',
   './manifest.webmanifest',
   './js/app.js',
   './js/i18n.js',

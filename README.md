@@ -33,6 +33,7 @@ js/app.js             상태·렌더링·조작·키링 미리보기
 js/segment.js         온디바이스 누끼 (onnxruntime-web + silueta)
 js/stamps.js          벡터 소품 (SVG 대신 Canvas 2D)
 js/i18n.js            한국어 / 영어 문구
+fonts/                Pretendard 가변 폰트 (자체 호스팅, OFL)
 vendor/ort/           onnxruntime-web 1.31.1 (wasm 빌드)
 models/silueta.onnx   U2Net 계열 누끼 모델 (44MB, 첫 실행 때만 내려받고 캐시)
 sw.js                 오프라인 캐시
@@ -68,6 +69,7 @@ Settings → Pages → Source `Deploy from a branch` → `main` / `/ (root)` →
 ## 라이선스 / 크레딧
 
 - 코드: MIT
+- [Pretendard](https://github.com/orioncactus/pretendard) — SIL Open Font License 1.1 (자체 호스팅)
 - [onnxruntime-web](https://github.com/microsoft/onnxruntime) — MIT
 - 누끼 모델 `silueta` — [rembg](https://github.com/danielgatis/rembg) 배포본, U2Net 계열 (Apache-2.0)
 - 아이콘: 이 저장소에서 생성 (`tools/make_icons.py`) — 먹색 타일 + `멍` 글리프
