@@ -1,5 +1,5 @@
 import { STRINGS, MEMES, STAMP_LABELS, FILENAMES } from './i18n.js';
-import { cutout, distanceField, preload } from './segment.js';
+import { cutout, distanceField, preload, sessionReady } from './segment.js';
 import { STAMPS, stampCanvas } from './stamps.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -73,6 +73,7 @@ function applyLang(lang, { rebuild = true } = {}) {
     b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
   });
 
+  updateBorderLabel();
   if (rebuild) {
     buildMemeChips();
     buildStampGrid();
@@ -367,8 +368,19 @@ async function useFile(file) {
   els.empty.classList.add('hide');
   showLoading('engine');
 
+  let image;
   try {
-    const image = await loadImage(file);
+    image = await loadImage(file);
+  } catch (err) {
+    console.error(err);
+    toast(t('imageError'), 3600);
+    els.empty.classList.remove('hide');
+    hideLoading();
+    els.fileInput.value = '';
+    return;
+  }
+
+  try {
     const cutCanvas = await cutout(image, ({ phase, progress }) => showLoading(phase, progress));
 
     state.cutout = cutCanvas;
@@ -386,13 +398,8 @@ async function useFile(file) {
     updateShare();
   } catch (err) {
     console.error(err);
-    if (String(err && err.message).includes('image')) {
-      toast(t('imageError'), 3600);
-    } else if (err && err.name && err.name !== 'Error') {
-      toast(t('modelError'), 3600);
-    } else {
-      toast(t('modelError'), 3600);
-    }
+    const modelStage = !sessionReady();
+    toast(modelStage ? t('modelError') : t('cutError'), 4000);
     els.empty.classList.remove('hide');
   } finally {
     hideLoading();
@@ -535,9 +542,13 @@ els.bgDots.addEventListener('click', (ev) => {
   els.bgDots.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
 });
 
+function updateBorderLabel() {
+  els.borderVal.textContent = state.border === 0 ? (state.lang === 'ko' ? '없음' : 'None') : String(state.border);
+}
+
 els.borderRange.addEventListener('input', () => {
   state.border = Number(els.borderRange.value);
-  els.borderVal.textContent = state.border === 0 ? (state.lang === 'ko' ? '없음' : 'None') : String(state.border);
+  updateBorderLabel();
   render();
 });
 

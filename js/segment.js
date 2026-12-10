@@ -11,6 +11,7 @@ const MAX_WORK = 900;
 let ortLib = null;
 let sessionPromise = null;
 let modelPromise = null;
+let sessionReadyFlag = false;
 let modelProgress = 0;
 let progressListener = null;
 
@@ -101,8 +102,14 @@ async function prepareSession(onProgress) {
     saveToCache(MODEL_URL, blob);
   }
   const session = await sessionPromise;
+  sessionReadyFlag = true;
   onProgress?.(1);
   return { ort, session };
+}
+
+/** True once the model is loaded and a session exists (i.e. failures now come from inference). */
+export function sessionReady() {
+  return sessionReadyFlag;
 }
 
 /** Warm the engine in the background so the first photo feels instant. */

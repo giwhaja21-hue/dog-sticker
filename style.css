@@ -155,7 +155,7 @@ main {
 
 .stage {
   position: relative;
-  width: 100%;
+  width: min(100%, 46dvh);
   aspect-ratio: 1 / 1;
   border-radius: 22px;
   border: 1px solid var(--line);
